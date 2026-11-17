@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e9e9e9" />
+    <title>Meet me up — mock display</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css?v=neutral-wall-1" />
+    <script type="module" src="app.js?v=story-segments-2"></script>
+  </head>
+  <body>
+    <main aria-label="Meet me up display">
+      <section id="slider" aria-label="Community posts">
+        <div id="track" aria-hidden="true"></div>
+      </section>
+      <section id="spotlight" aria-label="New arrival" hidden></section>
+      <div
+        id="announcement"
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+      ></div>
+      <ul
+        id="accessible-posts"
+        class="sr-only"
+        aria-label="Community members"
+      ></ul>
+    </main>
+  </body>
+</html>

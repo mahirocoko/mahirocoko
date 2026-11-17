@@ -1,0 +1,267 @@
+@font-face {
+  font-family: Community;
+  src: url("assets/noto-sans-thai-500.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  font-family: Community, Arial, sans-serif;
+  color: #27251f;
+  background: #e9e9e9;
+  font-synthesis: none;
+  --orange: #ce491f;
+  --slide-space: clamp(36px, 8svh, 120px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  height: 100svh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  position: relative;
+}
+#slider {
+  grid-area: 1 / 1;
+  min-height: 0;
+  padding-block: var(--slide-space);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  container-type: size;
+}
+#track,
+.group {
+  display: flex;
+  flex: none;
+  height: 100%;
+  align-items: center;
+}
+#track {
+  will-change: transform;
+}
+.group {
+  gap: 22px;
+  padding-right: 22px;
+}
+.post {
+  position: relative;
+  flex: none;
+  /* Both views fit the same portrait into their actual available rectangle.
+     No independent height override, breakpoint shape change or scale transform. */
+  width: min(100cqw, calc(100cqh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0;
+}
+.post-head {
+  height: 21.75cqw;
+  padding: 5.8cqw 6.8cqw;
+  display: flex;
+  align-items: center;
+  gap: 2.5cqw;
+  flex: none;
+}
+.avatar {
+  background: #f0d4b6;
+  color: #673c27;
+  width: 9.8cqw;
+  height: 9.8cqw;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 4.5cqw;
+  overflow: hidden;
+}
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.post[data-id="MINTSIDE"] .avatar,
+.post[data-id="SOFTSIGNAL"] .avatar {
+  background: #d8e5d5;
+  color: #304b31;
+}
+h2 {
+  font-size: 3.5cqw;
+  letter-spacing: 0.15px;
+  margin: 0;
+  font-weight: 500;
+}
+.post-identity {
+  min-width: 0;
+}
+.location {
+  margin: 0;
+  color: #979797;
+  font-size: 2.9cqw;
+  line-height: 1.4;
+}
+.post-menu {
+  margin-left: auto;
+  align-self: flex-start;
+  font-family: Arial, sans-serif;
+  font-size: 4cqw;
+  letter-spacing: 0.4cqw;
+  line-height: 1;
+}
+.photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #edc9a2;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.post-body {
+  flex: none;
+  height: 33.3cqw;
+  padding: 5.5cqw 6.8cqw 5.8cqw;
+}
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 3.8cqw;
+  height: 6.5cqw;
+  margin-bottom: 3.8cqw;
+  color: #242424;
+}
+.post-actions svg {
+  display: block;
+  width: 6.5cqw;
+  height: 6.5cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.post-actions .heart {
+  color: #e84c70;
+}
+.heart svg {
+  fill: currentColor;
+  stroke: none;
+}
+.bookmark {
+  margin-left: auto;
+}
+.likes {
+  margin: 0 0 2cqw;
+  color: #686868;
+  font-size: 3.5cqw;
+  line-height: 1.4;
+}
+.caption {
+  font-size: 3.5cqw;
+  line-height: 1.6;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.caption::before {
+  content: attr(data-author) "  ";
+  color: #686868;
+}
+#spotlight {
+  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  isolation: isolate;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+#spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #e9e9e9;
+  opacity: var(--surface-opacity, 1);
+}
+#spotlight > * {
+  opacity: var(--arrival-opacity, 1);
+}
+#spotlight > .post {
+  width: min(100cqw, calc(100cqh * 9 / 16));
+}
+#spotlight[hidden] {
+  display: none;
+}
+.progress {
+  position: absolute;
+  z-index: 1;
+  /* Keep the normal 6px indicator; shrink only on cards narrower than 300px
+     so short landscape headers retain clearance above their avatar and text. */
+  top: min(6px, 2cqw);
+  left: 8px;
+  right: 8px;
+  height: min(6px, 2cqw);
+  display: flex;
+  gap: 4px;
+}
+.segment {
+  flex: 1;
+  min-width: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #d2d2d2;
+}
+.segment span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #333;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 600px) {
+  .group {
+    gap: 14px;
+    padding-right: 14px;
+  }
+}
+@media (max-height: 570px) {
+  :root {
+    --slide-space: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #track {
+    will-change: auto;
+  }
+  .segment[data-state="current"] {
+    background: #888;
+  }
+  .segment[data-state="current"] span {
+    visibility: hidden;
+  }
+}
